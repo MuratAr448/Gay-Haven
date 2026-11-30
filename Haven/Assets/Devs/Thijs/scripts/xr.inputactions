@@ -1,0 +1,47 @@
+{
+    "version": 1,
+    "name": "xr",
+    "maps": [
+        {
+            "name": "ropeing",
+            "id": "844c6166-73af-4bf3-8c10-c3c091f5ca45",
+            "actions": [
+                {
+                    "name": "grab",
+                    "type": "Button",
+                    "id": "99ca6abf-42b8-47b3-940b-03712f32606b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "7ae38ad8-d2eb-41ee-b967-e90e9e91c149",
+                    "path": "<XRController>{LeftHand}/gripPressed",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "grab",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "99b51def-8b38-4f13-8307-f71bdc0d294f",
+                    "path": "<XRController>{RightHand}/gripPressed",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "grab",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
