@@ -24,7 +24,7 @@ public class startbuttoniguess : MonoBehaviour
     public void GoToGame()
     {
 
-        SceneManager.LoadScene(3);
+        SceneManager.LoadScene(1);
 
     }
 }
