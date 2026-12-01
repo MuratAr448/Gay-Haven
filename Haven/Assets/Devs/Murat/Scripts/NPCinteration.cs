@@ -1,6 +1,8 @@
+using System.Collections;
 using TMPro;
 using Unity.XR.CoreUtils;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using UnityEngine.XR;
 
@@ -51,6 +53,10 @@ public class NPCinteration : MonoBehaviour
         if(dist < 5)
         {
             textBox.SetActive(true);
+            if (minigameCrates.miniGameWon)
+            {
+                StartCoroutine(NextMinigame());
+            }
         }
         else
         {
@@ -71,5 +77,10 @@ public class NPCinteration : MonoBehaviour
     private void WinCrateGame()
     {
         text.text = "You finally did something in this line of work";
+    }
+    private IEnumerator NextMinigame()
+    {
+        yield return new WaitForSeconds(5);
+        SceneManager.LoadScene(0);
     }
 }
