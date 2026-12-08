@@ -81,6 +81,6 @@ public class NPCinteration : MonoBehaviour
     private IEnumerator NextMinigame()
     {
         yield return new WaitForSeconds(5);
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene("start");
     }
 }

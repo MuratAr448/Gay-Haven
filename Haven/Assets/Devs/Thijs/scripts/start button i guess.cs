@@ -10,22 +10,14 @@ public class startbuttoniguess : MonoBehaviour
     {
 
     }
-
     // Update is called once per frame
     void Update()
     {
 
     }
-
-
-
-
-
     public void GoToGame()
     {
-
-        SceneManager.LoadScene(1);
-
+        SceneManager.LoadScene("MainScene");
     }
 }
 
