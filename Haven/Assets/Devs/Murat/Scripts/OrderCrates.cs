@@ -10,32 +10,42 @@ public class OrderCrates : MonoBehaviour
     [SerializeField] private List<XRSocketInteractor> socets;
     [SerializeField] private InteractionLayerMask layerMask;
     public int amountCrates = 0;
+    private MinigameCrates minigameCrates;
     private void Start()
     {
-        MinigameCrates minigameCrates = GetComponentInParent<MinigameCrates>();
-        float cratePlacement = minigameCrates.cratePlacement;
-        float repos = cratePlacement * 0.5f;
-        for (int i = 0; i < socets.Count; i++)
-        {
-            socets[i].transform.position = transform.position + Vector3.up*(cratePlacement*i + repos);
-            socets[i].socketActive = false;
-            socets[i].GetComponent<SphereCollider>().radius = repos*0.9f;
-        }
-        socets[0].socketActive = true;
+        minigameCrates = GetComponentInParent<MinigameCrates>();
+        MiniGameCrates();
     }
     private void Update()
     {
-
+        
+    }
+    private void MiniGameCrates()
+    {
+         
+        float cratePlacement = minigameCrates.cratePlacementY;
+        float repos = cratePlacement * 0.5f;
+        for (int i = 0; i < socets.Count; i++)
+        {
+            socets[i].transform.position = transform.position + Vector3.up * (cratePlacement * i + repos);
+            socets[i].socketActive = false;
+            socets[i].GetComponent<SphereCollider>().radius = repos * 0.9f;
+        }
+        socets[0].socketActive = true;
     }
     public void IncreaseCrates(SelectEnterEventArgs e)
     {
         XRBaseInteractable interact = e.interactableObject.transform.GetComponent<XRBaseInteractable>();
-        interact.interactionLayers = layerMask.value;
-        amountCrates += 1;
-        if (socets.Count> amountCrates)
+        if (!minigameCrates.collectedCrates.Contains(interact))
         {
-            socets[amountCrates].socketActive = true;
+            minigameCrates.collectedCrates.Add(interact);
+            interact.interactionLayers = layerMask.value;
+            amountCrates += 1;
+            if (socets.Count > amountCrates)
+            {
+                socets[amountCrates].socketActive = true;
+            }
+
         }
-        
     }
 }
