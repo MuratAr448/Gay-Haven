@@ -14,11 +14,15 @@ public class OrderCrates : MonoBehaviour
     private void Start()
     {
         minigameCrates = GetComponentInParent<MinigameCrates>();
-        MiniGameCrates();
+        for (int i = 0; i < socets.Count; i++)
+        {
+            socets[i].socketActive = false;
+        }
+        socets[0].socketActive = true;
     }
     private void Update()
     {
-        
+        MiniGameCrates();
     }
     private void MiniGameCrates()
     {
@@ -28,10 +32,8 @@ public class OrderCrates : MonoBehaviour
         for (int i = 0; i < socets.Count; i++)
         {
             socets[i].transform.position = transform.position + Vector3.up * (cratePlacement * i + repos);
-            socets[i].socketActive = false;
             socets[i].GetComponent<SphereCollider>().radius = repos * 0.9f;
         }
-        socets[0].socketActive = true;
     }
     public void IncreaseCrates(SelectEnterEventArgs e)
     {

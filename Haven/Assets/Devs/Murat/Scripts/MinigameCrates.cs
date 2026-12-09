@@ -13,7 +13,7 @@ public class MinigameCrates : MonoBehaviour
     public List<XRBaseInteractable> collectedCrates;
     private void Start()
     {
-        MiniGameCrates();
+        
     }
     private void MiniGameCrates()
     {
@@ -26,7 +26,7 @@ public class MinigameCrates : MonoBehaviour
     }
     private void Update()
     {
-        
+        MiniGameCrates();
         if (!miniGameWon)
         {
             WinCheck();
