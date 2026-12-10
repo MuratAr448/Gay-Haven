@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using Unity.XR.CoreUtils;
 using UnityEngine;
@@ -14,6 +15,8 @@ public class NPCinteration : MonoBehaviour
     [SerializeField] private GameObject textBox;
     [SerializeField] private TextMeshProUGUI text;
     private MinigameCrates minigameCrates;
+    private float fieldOfView = 40;
+    private int step = 0;
     void Start()
     {
          minigameCrates = FindFirstObjectByType<MinigameCrates>();
@@ -25,6 +28,8 @@ public class NPCinteration : MonoBehaviour
         if (cam != null)
         {
             LookAtPlayer();
+            TextBox();
+            TextSpeek();
         }
     }
     private void LookAtPlayer()
@@ -32,7 +37,7 @@ public class NPCinteration : MonoBehaviour
         test.transform.LookAt(cam.transform.position);
         bool allow = false;
         float TestY = test.transform.rotation.y* 120;
-        if (TestY < 40+ originalRotation.y&& TestY > -40 + originalRotation.y)
+        if (TestY < fieldOfView + originalRotation.y&& TestY > -fieldOfView + originalRotation.y)
         {
             allow = true;
         }
@@ -45,42 +50,64 @@ public class NPCinteration : MonoBehaviour
         {
             transform.rotation = Quaternion.RotateTowards(transform.rotation, originalRotation,1);
         }
-        Talking();
     }
-    private void Talking()
+    private void TextBox()
     {
         float dist = Vector3.Distance(transform.position, cam.transform.position);
         if(dist < 5)
         {
             textBox.SetActive(true);
-            if (minigameCrates.miniGameWon)
-            {
-                StartCoroutine(NextMinigame());
-            }
         }
         else
         {
             textBox.SetActive(false);
         }
-        if (minigameCrates.miniGameWon)
-        {
-            WinCrateGame();
-        }else 
-        {
-            ChangeText();
-        }
     }
-    private void ChangeText()
+    private void TextSpeek()
+    {
+        /*
+        first diolog: do the crate minigame
+        Second diolog: well done
+        after a few seconds
+        therd diolog: do the second minigame 
+        forth diolog: well done
+        */
+
+        switch (step)
+        {
+            case 0:
+                if (!minigameCrates.miniGameWon)
+                {
+                    //do crate minigame
+                    ConditionsMinigameCrate();
+                }
+                else if (minigameCrates.miniGameWon)
+                {
+                    WinCrateGame();
+                }
+            break;
+            case 1:
+                break; case 2:
+
+                break;
+            default:
+                break;
+        }
+
+    }
+    private void ConditionsMinigameCrate()
     {
         text.text = "Put "+ minigameCrates.cratesNeeded.ToString() + " crates on the highlighted area on the ship";
     }
     private void WinCrateGame()
     {
         text.text = "You finally did something in this line of work";
+        StartCoroutine(NextMinigame());
     }
     private IEnumerator NextMinigame()
     {
         yield return new WaitForSeconds(5);
+        step = 1;
         SceneManager.LoadScene("start");
     }
 }
