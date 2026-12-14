@@ -1438,8 +1438,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinigameCrates
   miniGameWon: 0
-  cratePlacementSide: 1.75
-  cratePlacementY: 1
+  cratePlacementSide: 0.85
+  cratePlacementY: 0.5
   cratesNeeded: 3
   crates:
   - {fileID: 3444080355064649871}

@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using UnityEngine.XR;
 
-public class NPCinteration : MonoBehaviour
+public class NPCInteration : MonoBehaviour
 {
     private Camera cam;
     private Quaternion originalRotation;
@@ -15,7 +15,7 @@ public class NPCinteration : MonoBehaviour
     [SerializeField] private GameObject textBox;
     [SerializeField] private TextMeshProUGUI text;
     private MinigameCrates minigameCrates;
-    private float fieldOfView = 40;
+    [SerializeField] private float fieldOfView = 40;
     private int step = 0;
     void Start()
     {
