@@ -126,7 +126,7 @@ GameObject:
   - component: {fileID: 4770416682711723093}
   - component: {fileID: 1831273969798680078}
   m_Layer: 0
-  m_Name: Broom
+  m_Name: Mop
   m_TagString: broom
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -15,13 +15,17 @@ public class NPCInteration : MonoBehaviour
     [SerializeField] private GameObject textBox;
     [SerializeField] private TextMeshProUGUI text;
     private MinigameCrates minigameCrates;
+    private CleaningMinigame minigameCleaning;
+    private MinigameZeepokken minigameZeepokken;
     [SerializeField] private float fieldOfView = 40;
     private int step = 0;
     void Start()
     {
-         minigameCrates = FindFirstObjectByType<MinigameCrates>();
-         cam = Camera.main;
-         originalRotation = transform.rotation;
+        minigameCrates = FindFirstObjectByType<MinigameCrates>();
+        minigameCleaning = FindFirstObjectByType<CleaningMinigame>();
+        minigameZeepokken = FindFirstObjectByType<MinigameZeepokken>();
+        cam = Camera.main;
+        originalRotation = transform.rotation;
     }
     void Update()
     {
@@ -85,10 +89,29 @@ public class NPCInteration : MonoBehaviour
                 {
                     WinCrateGame();
                 }
-            break;
+                break;
             case 1:
-                break; case 2:
-
+                if (!minigameCleaning.miniGameWon)
+                {
+                    ConditionsMinigameClean();
+                }
+                else if (minigameCleaning.miniGameWon)
+                {
+                    WinCleanGame();
+                }
+                break; 
+            case 2:
+                if (!minigameZeepokken.miniGameWon)
+                {
+                    ConditionsMinigameZeepokken();
+                }
+                else if (minigameZeepokken.miniGameWon)
+                {
+                    WinZeepokkenGame();
+                }
+                break;
+            case 3:
+                //end talk
                 break;
             default:
                 break;
@@ -104,10 +127,27 @@ public class NPCInteration : MonoBehaviour
         text.text = "You finally did something in this line of work";
         StartCoroutine(NextMinigame());
     }
+    private void ConditionsMinigameClean()
+    {
+        text.text = "Put " + minigameCrates.cratesNeeded.ToString() + " crates on the highlighted area on the ship";
+    }
+    private void WinCleanGame()
+    {
+        text.text = "You finally did something in this line of work";
+        StartCoroutine(NextMinigame());
+    }
+    private void ConditionsMinigameZeepokken()
+    {
+        text.text = "Put " + minigameCrates.cratesNeeded.ToString() + " crates on the highlighted area on the ship";
+    }
+    private void WinZeepokkenGame()
+    {
+        text.text = "You finally did something in this line of work";
+        StartCoroutine(NextMinigame());
+    }
     private IEnumerator NextMinigame()
     {
         yield return new WaitForSeconds(5);
         step = 1;
-        SceneManager.LoadScene("start");
     }
 }
