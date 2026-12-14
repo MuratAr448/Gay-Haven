@@ -14,8 +14,11 @@ public class Zeepok : MonoBehaviour
             gameObject.GetComponent<Rigidbody>().isKinematic = false;
             if (!minigame.zeepokkenHave.Contains(this))
             {
-                minigame.zeepokkenHave.Add(this);
-                minigame.CheckMinigame();
+                if (minigame != null)
+                {
+                    minigame.zeepokkenHave.Add(this);
+                    minigame.CheckMinigame();
+                }
             }
             Destroy(gameObject,5);
         }

@@ -16,14 +16,21 @@ public class DirtySpots : MonoBehaviour
         if (other.transform.CompareTag("broom")&& minigame.wetness>0)
         {
             Transparantcy -= 1 * Time.deltaTime;
-            minigame.LoseWetness();
+            if(minigame != null)
+            {
+                minigame.LoseWetness();
+            }
+            
             material.color = new Color(material.color.r, material.color.g, material.color.b, Transparantcy);
             if (Transparantcy < 0.1f)
             {
-                if (!minigame.dirtyList.Contains(this))
+                if (minigame != null)
                 {
-                    minigame.dirtyList.Add(this);
-                    minigame.CheckMinigame();
+                    if (!minigame.dirtyList.Contains(this))
+                    {
+                        minigame.dirtyList.Add(this);
+                        minigame.CheckMinigame();
+                    }
                 }
                 Destroy(gameObject, Time.deltaTime);
             }

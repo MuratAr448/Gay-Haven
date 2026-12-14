@@ -11,7 +11,10 @@ public class Broom : MonoBehaviour
     {
         if (collision.transform.CompareTag("Bucket"))
         {
-            minigame.wetness = 250;
+            if (minigame != null) 
+            { 
+                minigame.wetness = 250; 
+            }
         }
     }
 }
