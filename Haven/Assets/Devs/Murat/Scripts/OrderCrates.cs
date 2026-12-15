@@ -28,7 +28,7 @@ public class OrderCrates : MonoBehaviour
     {
          
         float cratePlacement = minigameCrates.cratePlacementY;
-        float repos = cratePlacement * 0.5f;
+        float repos = 0;//cratePlacement * 0.5f;
         for (int i = 0; i < socets.Count; i++)
         {
             socets[i].transform.position = transform.position + Vector3.up * (cratePlacement * i + repos);
