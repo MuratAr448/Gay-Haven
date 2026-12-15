@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Anchor
   - broom
+  - Adze
+  - Bucket
   layers:
   - Default
   - TransparentFX
@@ -14,7 +16,7 @@ TagManager:
   - Water
   - UI
   - pole
-  - 
+  - Grabbed
   - 
   - 
   - 
