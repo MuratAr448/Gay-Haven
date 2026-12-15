@@ -1,13 +1,8 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using Unity.XR.CoreUtils;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
-using UnityEngine.XR;
 
-public class NPCInteration : MonoBehaviour
+public class NpcInteraction : MonoBehaviour
 {
     private Camera cam;
     private Quaternion originalRotation;
@@ -25,7 +20,7 @@ public class NPCInteration : MonoBehaviour
         minigameCleaning = FindFirstObjectByType<CleaningMinigame>();
         minigameZeepokken = FindFirstObjectByType<MinigameZeepokken>();
         cam = Camera.main;
-        originalRotation = transform.rotation;
+        originalRotation = transform.parent.transform.rotation;
     }
     void Update()
     {
@@ -40,25 +35,25 @@ public class NPCInteration : MonoBehaviour
     {
         test.transform.LookAt(cam.transform.position);
         bool allow = false;
-        float TestY = test.transform.rotation.y* 120;
-        if (TestY < fieldOfView + originalRotation.y&& TestY > -fieldOfView + originalRotation.y)
+        float TestY = test.transform.rotation.eulerAngles.y;
+        if (TestY < fieldOfView + originalRotation.eulerAngles.y && TestY > -fieldOfView + originalRotation.eulerAngles.y)
         {
             allow = true;
         }
         float dist = Vector3.Distance(transform.position, cam.transform.position);
-        if (dist<5&& allow)
+        if (dist < 5 && allow)
         {
             transform.rotation = Quaternion.RotateTowards(transform.rotation, test.transform.rotation, 1);
         }
         else
         {
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, originalRotation,1);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, originalRotation, 1);
         }
     }
     private void TextBox()
     {
         float dist = Vector3.Distance(transform.position, cam.transform.position);
-        if(dist < 5)
+        if (dist < 5)
         {
             textBox.SetActive(true);
         }
@@ -69,14 +64,6 @@ public class NPCInteration : MonoBehaviour
     }
     private void TextSpeek()
     {
-        /*
-        first diolog: do the crate minigame
-        Second diolog: well done
-        after a few seconds
-        therd diolog: do the second minigame 
-        forth diolog: well done
-        */
-
         switch (step)
         {
             case 0:
@@ -99,7 +86,7 @@ public class NPCInteration : MonoBehaviour
                 {
                     WinCleanGame();
                 }
-                break; 
+                break;
             case 2:
                 if (!minigameZeepokken.miniGameWon)
                 {
@@ -120,7 +107,7 @@ public class NPCInteration : MonoBehaviour
     }
     private void ConditionsMinigameCrate()
     {
-        text.text = "Put "+ minigameCrates.cratesNeeded.ToString() + " crates on the highlighted area on the ship";
+        text.text = "Put at least " + minigameCrates.cratesNeeded.ToString() + " crates on the highlighted area on the ship";
     }
     private void WinCrateGame()
     {
@@ -129,25 +116,38 @@ public class NPCInteration : MonoBehaviour
     }
     private void ConditionsMinigameClean()
     {
-        text.text = "Put " + minigameCrates.cratesNeeded.ToString() + " crates on the highlighted area on the ship";
+        text.text = "Clean at least " + minigameCleaning.dirtySpots.ToString() + " Dirty spots on the ship";
     }
     private void WinCleanGame()
     {
-        text.text = "You finally did something in this line of work";
+        text.text = "You finally cleaned something in this line of work";
         StartCoroutine(NextMinigame());
     }
     private void ConditionsMinigameZeepokken()
     {
-        text.text = "Put " + minigameCrates.cratesNeeded.ToString() + " crates on the highlighted area on the ship";
+        text.text = "Get rid of at least " + minigameZeepokken.zeepokNedded.ToString() + " barnacles on the sides of the ship";
     }
     private void WinZeepokkenGame()
     {
-        text.text = "You finally did something in this line of work";
+        text.text = "You finally got rid of something in this line of work";
         StartCoroutine(NextMinigame());
     }
     private IEnumerator NextMinigame()
     {
         yield return new WaitForSeconds(5);
-        step = 1;
+        int Step = 0;
+        if (minigameCrates.miniGameWon)
+        {
+            Step++;
+        }
+        if (minigameCleaning.miniGameWon)
+        {
+            Step++;
+        }
+        if (minigameZeepokken.miniGameWon)
+        {
+            Step++;
+        }
+        step = Step;
     }
 }

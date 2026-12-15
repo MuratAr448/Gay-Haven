@@ -28,10 +28,10 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.13052616, w: 0.9914449}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.75000006, y: 0.10000001, z: 0.1}
+  m_LocalScale: {x: 0.7500001, y: 0.10000002, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4721496055494901424}
+  m_Father: {fileID: 7838262082882780749}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 15}
 --- !u!33 &4432824448802623263
 MeshFilter:
@@ -122,7 +122,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4721496055494901424}
+  - {fileID: 6704641971513688758}
+  - {fileID: 87908118661716281}
+  - {fileID: 4300422013684291796}
   - {fileID: 4890218558584119712}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -334,11 +336,11 @@ Transform:
   m_GameObject: {fileID: 5327389630732221041}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2648281, y: 0.37226924, z: 0.06356651, w: 0.88726604}
-  m_LocalPosition: {x: -0.4, y: 0, z: 0}
+  m_LocalPosition: {x: -0.39999962, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4721496055494901424}
+  m_Father: {fileID: 7838262082882780749}
   m_LocalEulerAnglesHint: {x: 25, y: 50, z: 20}
 --- !u!33 &7341915482599366852
 MeshFilter:
@@ -640,11 +642,11 @@ Transform:
   m_GameObject: {fileID: 5873595411512412608}
   serializedVersion: 2
   m_LocalRotation: {x: 0.06356651, y: 0.88726604, z: -0.2648281, w: -0.37226924}
-  m_LocalPosition: {x: -0.4, y: 0, z: 0}
+  m_LocalPosition: {x: -0.39999962, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4721496055494901424}
+  m_Father: {fileID: 7838262082882780749}
   m_LocalEulerAnglesHint: {x: 25, y: 230, z: 20}
 --- !u!33 &2682028761703933532
 MeshFilter:
@@ -724,40 +726,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0000002, y: 1.0000005, z: 1.0000002}
   m_Center: {x: -0.0000009536743, y: 0, z: 0}
---- !u!1 &6480053266995672089
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4721496055494901424}
-  m_Layer: 0
-  m_Name: Mesh
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4721496055494901424
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6480053266995672089}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 6704641971513688758}
-  - {fileID: 87908118661716281}
-  - {fileID: 4300422013684291796}
-  m_Father: {fileID: 7838262082882780749}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7887896273298954237
 GameObject:
   m_ObjectHideFlags: 0
@@ -784,14 +752,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7887896273298954237}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.13052616, w: 0.9914449}
+  m_LocalRotation: {x: -0.09229593, y: 0.7010574, z: -0.09229593, w: -0.7010574}
   m_LocalPosition: {x: 0.15, y: 0.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 472078024987176715}
   m_Father: {fileID: 7838262082882780749}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 15}
+  m_LocalEulerAnglesHint: {x: 15, y: 270, z: 0}
 --- !u!65 &5526590386049823160
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -811,8 +779,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.75, y: 0.1, z: 0.1}
-  m_Center: {x: -0.15, y: 0, z: 0}
+  m_Size: {x: 0.1, y: 0.1, z: 0.75}
+  m_Center: {x: 0, y: 0, z: 0.15}
 --- !u!114 &7258202189568400825
 MonoBehaviour:
   m_ObjectHideFlags: 0

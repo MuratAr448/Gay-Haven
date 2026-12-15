@@ -395,7 +395,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5486462859603708292}
-  - component: {fileID: 4473929863548999349}
+  - component: {fileID: 5225901292431252010}
   m_Layer: 0
   m_Name: Face
   m_TagString: Untagged
@@ -420,7 +420,7 @@ Transform:
   - {fileID: 5458080380306351884}
   m_Father: {fileID: 3147047649141090151}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4473929863548999349
+--- !u!114 &5225901292431252010
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -429,12 +429,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1953216832778626507}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03ee830e406389a4a9ee2a3cbc28907a, type: 3}
+  m_Script: {fileID: 11500000, guid: 4aa01ee5616092c4f8bcbaa1fe88aeef, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCinteration
+  m_EditorClassIdentifier: Assembly-CSharp::NpcInteraction
   test: {fileID: 8017202013892010923}
   textBox: {fileID: 5228991103369985987}
   text: {fileID: 7772965913775548972}
+  fieldOfView: 40
 --- !u!1 &2018185135170895302
 GameObject:
   m_ObjectHideFlags: 0

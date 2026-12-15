@@ -11,7 +11,8 @@ public class Zeepok : MonoBehaviour
     {
         if (collision.transform.CompareTag("Adze"))
         {
-            gameObject.GetComponent<Rigidbody>().isKinematic = false;
+            Rigidbody RB = gameObject.GetComponent<Rigidbody>();
+            RB.constraints = RigidbodyConstraints.None;
             if (!minigame.zeepokkenHave.Contains(this))
             {
                 if (minigame != null)

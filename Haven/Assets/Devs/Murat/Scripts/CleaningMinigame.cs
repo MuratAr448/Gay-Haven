@@ -4,7 +4,7 @@ using UnityEngine;
 public class CleaningMinigame : MonoBehaviour
 {
     public bool miniGameWon = false;
-    [SerializeField] private int dirtySpots = 10;
+    public int dirtySpots = 10;
     [SerializeField] private int haveCleaned = 0;
     public List<DirtySpots> dirtyList;
     public float wetness = 250;

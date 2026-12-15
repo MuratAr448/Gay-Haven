@@ -5,7 +5,7 @@ using UnityEngine;
 public class MinigameZeepokken : MonoBehaviour
 {
     public bool miniGameWon = false;
-    [SerializeField] private int zeepokNedded = 10;
+    public int zeepokNedded = 10;
     public List<Zeepok> zeepokkenHave;
     public void CheckMinigame()
     {
