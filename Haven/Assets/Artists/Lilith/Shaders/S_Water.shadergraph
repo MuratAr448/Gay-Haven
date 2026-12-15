@@ -372,11 +372,7 @@
             "m_Id": "294688132c164acd8311758a1c077e13"
         }
     ],
-    "m_StickyNoteDatas": [
-        {
-            "m_Id": "41260cad999546aaaf618c3977656b35"
-        }
-    ],
+    "m_StickyNoteDatas": [],
     "m_Edges": [
         {
             "m_OutputSlot": {
@@ -4436,26 +4432,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.StickyNoteData",
-    "m_ObjectId": "41260cad999546aaaf618c3977656b35",
-    "m_Title": "Add reflection",
-    "m_Content": "Write something here",
-    "m_TextSize": 0,
-    "m_Theme": 0,
-    "m_Position": {
-        "serializedVersion": "2",
-        "x": -41.5,
-        "y": 74.0,
-        "width": 154.0,
-        "height": 100.0
-    },
-    "m_Group": {
-        "m_Id": ""
-    }
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "41c0ba3a4b5d4e75a44fc74758233f62",
     "m_Id": 0,
@@ -6759,7 +6735,7 @@
     "m_Title": "Waves",
     "m_Position": {
         "x": -2058.500244140625,
-        "y": -330.00006103515625
+        "y": -330.0000305175781
     }
 }
 
@@ -7117,7 +7093,7 @@
     "m_Title": "Voronoi",
     "m_Position": {
         "x": -1203.0001220703125,
-        "y": -71.4999771118164
+        "y": -71.49999237060547
     }
 }
 
@@ -7699,9 +7675,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -864.9999389648438,
-            "y": 1185.9998779296875,
-            "width": 205.99993896484375,
+            "x": -877.0000610351563,
+            "y": 1185.5,
+            "width": 206.0,
             "height": 129.5
         }
     },
@@ -9127,7 +9103,7 @@
     "m_Title": "Direction",
     "m_Position": {
         "x": -2895.500244140625,
-        "y": 1978.0
+        "y": 1978.000244140625
     }
 }
 
@@ -9250,7 +9226,7 @@
     "m_Title": "Translucent",
     "m_Position": {
         "x": -2165.500244140625,
-        "y": 1734.4998779296875
+        "y": 1734.5001220703125
     }
 }
 
@@ -13254,8 +13230,8 @@
     "m_ObjectId": "fecaecc0b6ed4946a4eb166ffc613a09",
     "m_Title": "Depth colour",
     "m_Position": {
-        "x": -1295.500244140625,
-        "y": 433.49993896484375
+        "x": -1295.5001220703125,
+        "y": 433.50006103515625
     }
 }
 
