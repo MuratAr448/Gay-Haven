@@ -1628,6 +1628,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3537944894570391983, guid: 31c5a1f754b121b4fa27c0b4a5611e70, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4830461617330736270, guid: 31c5a1f754b121b4fa27c0b4a5611e70, type: 3}
       propertyPath: m_Name
       value: Mop
